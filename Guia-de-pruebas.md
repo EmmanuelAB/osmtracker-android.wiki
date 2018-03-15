@@ -1,6 +1,7 @@
+
 ## Estructura para definir pruebas (según charla de QA)
 
-#### Nombre de Caso de Prueba
+- Nombre de Caso de Prueba
 - Prioridad = { Menor , Mayor , Critica , Bloqueo }
 - Precondiciones:
   * Precond_1
@@ -28,62 +29,130 @@
 
 ## Casos de Prueba para Funcionalidad Implementada
 
-#### Requisitos previos: 
+#### Requisitos previos (para cualquier caso de prueba) :  
 * Tener la app instalada
-* Una cuenta en OSM
 
 
 #### 1) Descarga de layouts
-Precondiciones: estar en actividad `Available Layouts`
-- Moverse a  y verificar que el servidor es válido
-- Descargar algún layout
-- Volver a `Buttons Presets` y verificar que se lista el recién descargado
-- Seleccionarlo y grabar una traza
-- Presionar `update & install` desde `Buttons Presets`  para el layout descargado y verificar que la actualización es exitosa
-por defecto 
+- Prioridad: Menor
+- Descripción: verifica que puedan descargarse layouts de un server válido
+- Precondiciones: 
+	- Estar en actividad `Available Layouts`
+	- Tener un servidor válido no vacío configurado
+
+| Paso | Resultado esperado |
+|-----|-----|
+|Presionar algún botón con el nombre de un layout  | 1. Se abre un diálogo informando que se está consultando el lenguaje local. <br>*Si  no está el local sale una lista con los lenguajes disponibles y se notifica con un Toast.* <br>2. Finalmente aparece un nuevo diálogo con el nombre del layout y la descripción del mismo.
+|Presionar `Descargar`| 1. Aparece un diálogo de `Descargando...` <br> 2. Desaparece el diálogo y se notifica de estado de la operación  por un Toast (éxito o fracaso). <br>3. En el directorio `...osmtracker/layouts/` se crea una carpeta con el nombre del layout y su archivo xml `nombre_iso.xml`. <br>4. En `Buttons Presets` se lista el layout descargado|
 
 #### 2) Funcionalidad del diálogo `Github Repository Settings`
-- Al presionar `default` deben inhabilitarse el checkbox presionado y los tres campos de texto que además quedan con los datos por defecto
-- Al presionar `custom` deben habilitarse los tres campos de texto y desahibilitarse el checkbox presionado
+- Prioridad: Menor
+- Descripción: se verifica el correcto funcionamiento del diálogo que se utiliza para configurar el servidor que se consulta
+- Precondiciones: 
+	- Estar en `AvailableLayouts` y presionar el botón de configuración.
+	- Internet
+	
+| Paso | Resultado esperado |
+|-----|-----|
+|Presionar `default`| 1. Se inhabilita el checkbox presionado y se habilita el opuesto <br> 2. Se bloquean los tres campos de texto <br> 3. Los campos de texto se llenan con los datos por defecto|
+|Presionar `custom`| 1. Se inhabilita el checkbox presionado y se habilita el opuesto <br> 2. Se habilitan los tres campos de texto <br>|
+|Presionar `cancel`|1. Se cierra el diálogo |
+|Presionar save| 1. Se cierra el diálogo <br> 2. Se notifica la validez o invalidez de los datos ingresados|
+
 
 #### 3) Verificar correctitud de los `Github Repository Settings` por defecto
-- Abrir el diálogo
-- Marcar el checkbox `default`
-- Verificar que los tres campos de texto se inhabilitan para su edición y no quedan vacíos
-- Presionar `save`
-- Esperar el mensaje que verifica la validez de los datos (los datos por default deben ser válidos)
+- Prioridad: Menor
+- Descripción: se verifica que el servidor que se consulta por defecto es correcto, para evitar error al iniciar `AvailableLayouts`
+- Precondiciones: 
+	- Estar en `AvailableLayouts` y presionar el botón de configuración.
+	- Internet
+	
+| Paso | Resultado esperado |
+|-----|-----|
+| Presionar el checkbox `default` |Los campos de texto __no__ quedan vacíos|
+| Presionar `save`|Toast informando que el servidor es __válido__ |
 
 #### 4) Borrado de layouts
-- Bajar algún layout
-- Presionar su opción de `delete` (tras mantenerlo presionado) desde `Buttons Presets` y confirmar la acción (`yes`)
-- Esperar dos mensajes de borrado exitoso: el del layout (xml) y opcionalmente el del directorio de íconos 
+- Prioridad: Menor
+- Descripción: se prueba que al borrar un layout se borren todos sus archivos relacionados.
+- Precondiciones: 
+	- Estar en `ButtonsPresets` y presionar el botón de configuración.
+	- Tener almenos un layout descargado
+	
+| Paso | Resultado esperado |
+|-----|-----|
+|Mantener presionado un layout| Aparece un menú con `Update and Install` y `Delete`|
+|Presionar `delete` | Aparece un diálogo de confirmación|
+|Presionar `yes` | Se muestran dos diálogos: <br> 1. El archivo se ha borrado <br> 2. El directorio se ha borrado (si se usaban íconos)|
 
 #### 5) Consulta de los layouts disponibles en el servidor configurado
-- Colocarse en `Available Layouts` y cambiar el servidor a otro válido
-- Esperar la confirmación de que el servidor es válido
-- Verificar que se han listado los layouts correspondientes a los que realmente se encuentran en la ubicación configurada.
+- Prioridad: Menor
+- Descripción: se prueba que al borrar un layout se borren todos sus archivos relacionados.
+- Precondiciones: 
+	- Estar en `ButtonsPresets`
+
+| Paso | Resultado esperado |
+|-----|-----|
+|Presionar `(+)`|Se listan los layouts correspondientes a los que realmente se encuentran en la ubicación configurada (servidor). |
 
 #### 6) Cambio entre layouts
-- Para cada layout mostrado en `Buttons Presets` seleccionarlo y verificar que se muestran los botones correspondientes al grabar una traza.
+- Prioridad: Menor
+- Descripción: se asegura que la app es capaz de cambiar de layout
+- Precondiciones:
+	- Tener al menos un layout descargado
+
+| Paso | Resultado esperado |
+|-----|-----|
+|Presionar un layout|Se desmarca el anterior y se selecciona __solo__ el presionado|
+|Ir a `TrackLogger`|Se muestran los botones correspondientes al layout|
+
 
 ## Casos de Prueba para Funcionalidad Anterior
 
 #### 7) Grabar una traza
-- Activar GPS
-- Posicionarse en la pantalla inicial
-- Presionar `(+)`
-- Esperar hasta que se habiliten los botones, esto sucede cuando ya se ha establecido conexión GPS estable y se está listo para empezar la traza
-- Registrar varios puntos en la traza
-- Guardar la traza con el botón de diskette
+
+- Prioridad: Menor
+- Descripción: se asegura que la app es capaz de grabar nuevas trazas
+- Precondiciones:
+	- GPS activado y conexión establecida
+	- Tener seleccionado un layout válido
+	- Posicionarse en `TrackManager`
+
+| Paso | Resultado esperado |
+|-----|-----|
+|Presionar `(+)`| Se abre `TrackLogger` y se muestran los botones del layout|
+|Presionar algún botón| Se muestra un Toast informando que se registró el elemento|
+|Presione el `diskette`| 1. Vuelve a `TrackManager` y se lista la nueva traza <br> 2. El valor de `Trackpoints` es igual a la cantidad de botones presionado durante la grabación|
+
 
 #### 8) Exportar una traza a gpx
-- Mantenga presionada la traza
-- Presione `exportar a gpx`
-- Aparecerá un punto verde en la traza
-- Repetir el proceso cambiando la ruta donde se exportarán las trazas y verificar que se crea el nuevo directorio
+- Prioridad: Menor
+- Descripción: verifica que la app es capaz de exportar una traza a `gpx` correctamente
+- Precondiciones:
+	- Almenos una traza ya grabada
+	- Memoria disponible para la exportación
+	- Estar en `TrackManager`
+
+| Paso | Resultado esperado |
+|-----|-----|
+| Mantenga presionada una traza| Se muestra un menú|
+|Presione `exportar a gpx`| 1. Se vuelve a `TrackManager` <br>2. A la traza le aparece un círculo verde <br> 3. En `.../osmtracker/` se crea una nueva carpeta llamada `año-mes-dia_hh_mm_ss` y dentro, un archivo `aaaa-mm-dd_hh_mm_ss.gpx` (año mes dia hora segundo)|
+
 
 #### 9) Subir una traza a OSM
-- Mantenga presionada la traza
+- Prioridad: Menor
+- Descripción: verifica que la app es capaz de subir una traza a OSM
+- Precondiciones:
+	- Cuenta válida en OSM
+	- Almenos una traza grabada
+	- Estar en `TrackManager`
+
+| Paso | Resultado esperado |
+|-----|-----|
+|Mantener presionada una traza| Se muestra un menú de opciones, entre ellas `subir a OSM`|
+|Presione `subir a OSM`|Se lanza otra actividad con la hora y fecha de la traza|
+|Llene la descripción|No se puede subir una traza con la descripción vacía|
+|||
 - Presione `subir a OSM`
 - Agrege una descripción y  pulse `save & upload`
 - Si no ha iniciado sesión en OSM se le abrirá el navegador para que coloque sus credenciales y autorice la app para subir trazas
